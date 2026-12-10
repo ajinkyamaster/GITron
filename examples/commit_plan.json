@@ -1,0 +1,21 @@
+{
+  "project_name": "Document search demo",
+  "schedule": {
+    "start_date": "2026-11-01",
+    "total_days": 14,
+    "timezone": "Asia/Kolkata",
+    "rest_weekdays": [6],
+    "weekday_window": ["18:30", "23:15"],
+    "weekend_window": ["10:30", "18:30"]
+  },
+  "auto_include_uncovered": true,
+  "commits": [
+    {"id":"models","phase":"Domain","message":"feat(search): define document models","files":["rag_demo/__init__.py","rag_demo/models.py"],"after":[]},
+    {"id":"index","phase":"Indexing","message":"feat(search): index documents and rank matching results","files":["rag_demo/index.py"],"after":["models"]},
+    {"id":"cli","phase":"Command line","message":"feat(cli): expose document search commands","files":["rag_demo/cli.py","scripts/run.sh"],"after":["index"]},
+    {"id":"types","phase":"Browser","message":"feat(browser): define search response types","files":["web/src/types.ts"],"after":["index"]},
+    {"id":"query","phase":"Browser","message":"feat(browser): query the document index","files":["web/src/query.ts"],"after":["types"]},
+    {"id":"ui","phase":"Browser","message":"feat(browser): render the search interface","files":["web/src/main.ts"],"after":["query"]},
+    {"id":"tests","phase":"Verification","message":"test(search): verify ranking and document indexing","files":["tests/test_index.py"],"after":["cli","ui"]}
+  ]
+}

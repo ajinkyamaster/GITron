@@ -1,0 +1,1287 @@
+{
+  "provenance": "Reconstructed from an uploaded archive",
+  "project": {
+    "id": "d77ea8b0ab5242d987425c41f809e814",
+    "name": "Demo RAG",
+    "remote": "",
+    "branch": "main",
+    "start_date": "2026-10-07",
+    "timezone": "Asia/Kolkata",
+    "days": 10,
+    "working_days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "status": "DRAFT",
+    "created_at": "2026-10-27T16:19:26+00:00",
+    "workflow": [
+      "Project setup and configuration",
+      "Document models and indexing",
+      "Browser query integration",
+      "Tests and documentation"
+    ],
+    "warnings": [
+      "Offline planner selected; no LLM analyzed this project"
+    ],
+    "workflow_sections": [
+      {
+        "phase_id": "phase-01",
+        "title": "Project setup and configuration",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 8,
+        "architectural_summary": "Create package manifests, environment template, and test runner.",
+        "technical_entities": [
+          "package manifests",
+          "package",
+          "manifests",
+          "environment",
+          "template",
+          "runner"
+        ],
+        "effort_weight": 0.24943980218106215,
+        "body_text": "Create package manifests, environment template, and test runner."
+      },
+      {
+        "phase_id": "phase-02",
+        "title": "Document models and indexing",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 7,
+        "architectural_summary": "Define document types, chunking, and deterministic ranking.",
+        "technical_entities": [
+          "document",
+          "types",
+          "chunking",
+          "deterministic",
+          "ranking"
+        ],
+        "effort_weight": 0.2170870327181621,
+        "body_text": "Define document types, chunking, and deterministic ranking."
+      },
+      {
+        "phase_id": "phase-03",
+        "title": "Browser query integration",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 10,
+        "architectural_summary": "Add TypeScript types, query sorting, and the browser entry point.",
+        "technical_entities": [
+          "TypeScript",
+          "types",
+          "query",
+          "sorting",
+          "browser",
+          "entry",
+          "point"
+        ],
+        "effort_weight": 0.28403336291971354,
+        "body_text": "Add TypeScript types, query sorting, and the browser entry point."
+      },
+      {
+        "phase_id": "phase-04",
+        "title": "Tests and documentation",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 8,
+        "architectural_summary": "Verify retrieval behavior and document the finished example.",
+        "technical_entities": [
+          "verify",
+          "retrieval",
+          "behavior",
+          "document",
+          "finished",
+          "example"
+        ],
+        "effort_weight": 0.24943980218106215,
+        "body_text": "Verify retrieval behavior and document the finished example."
+      }
+    ],
+    "rest_days": [
+      5
+    ],
+    "calendar_options": {
+      "rest_weekdays": [
+        6
+      ],
+      "organic_break_days": false,
+      "weekday_window": "18:30-23:15",
+      "weekend_window": "10:30-18:30"
+    },
+    "analysis_stats": {
+      "pdf_sections": 4,
+      "pdf_words": 33,
+      "ast_symbols": 17,
+      "parser_verified_files": 5,
+      "bounded_profiles": 0,
+      "files": 15,
+      "ocr_pages": 0,
+      "active_days": 9,
+      "rest_days": 1
+    }
+  },
+  "commits": [
+    {
+      "id": 1,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 0,
+      "day": 1,
+      "scheduled_at": "2026-10-07T19:03:59+05:30",
+      "phase": "Project setup and configuration",
+      "message": "build(env): define .env configuration",
+      "body": "",
+      "actions": [
+        {
+          "path": ".env.example",
+          "type": "CREATE-FULL",
+          "blob": "66d330a36a4a8f135266acadf934f7a00f44278c5a91d5d652994e5b641c81ca",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 2,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 1,
+      "day": 1,
+      "scheduled_at": "2026-10-07T19:34:38+05:30",
+      "phase": "Project setup and configuration",
+      "message": "build(gitignore): define .gitignore configuration",
+      "body": "",
+      "actions": [
+        {
+          "path": ".gitignore",
+          "type": "CREATE-FULL",
+          "blob": "a599bb0cc3d4d2e30b3bf18076c28d841cbba04487c0a8b84ef0c3a17f987c6e",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 3,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 2,
+      "day": 1,
+      "scheduled_at": "2026-10-07T19:52:02+05:30",
+      "phase": "Project setup and configuration",
+      "message": "build(rag-demo): establish demo retrieval package",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/__init__.py",
+          "type": "CREATE-FULL",
+          "blob": "65f17bd08fb733beb861c5cd0d00848209a76a0f96b5a5c00530e56eb1495066",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 4,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 3,
+      "day": 2,
+      "scheduled_at": "2026-10-08T19:03:15+05:30",
+      "phase": "Project setup and configuration",
+      "message": "build(requirements): define requirements configuration",
+      "body": "",
+      "actions": [
+        {
+          "path": "requirements.txt",
+          "type": "CREATE-FULL",
+          "blob": "780b07894d16bf730a7f4a55418a60ac89382510c02d1f9e004a6231700e5031",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 5,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 4,
+      "day": 2,
+      "scheduled_at": "2026-10-08T19:23:36+05:30",
+      "phase": "Project setup and configuration",
+      "message": "build(package): define package configuration",
+      "body": "",
+      "actions": [
+        {
+          "path": "web/package.json",
+          "type": "CREATE-FULL",
+          "blob": "b144da17aba97ebaae76fcee5f01640990c9fe477cd306566e67cad3ef0e542e",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 6,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 5,
+      "day": 2,
+      "scheduled_at": "2026-10-08T19:41:11+05:30",
+      "phase": "Project setup and configuration",
+      "message": "build(tsconfig): define tsconfig configuration",
+      "body": "",
+      "actions": [
+        {
+          "path": "web/tsconfig.json",
+          "type": "CREATE-FULL",
+          "blob": "10ca0d428d6980e1a714aeee0c2a3093a41913731d2d620ef5543e6d85331db1",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 7,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 6,
+      "day": 3,
+      "scheduled_at": "2026-10-09T19:25:07+05:30",
+      "phase": "Document models and indexing",
+      "message": "feat(models): implement document",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/models.py",
+          "type": "CREATE-FULL",
+          "blob": "0294f31c42244dbb93813390942e586a1ce1315fcee0f55e24eadbeff560fe61",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 8,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 7,
+      "day": 3,
+      "scheduled_at": "2026-10-09T20:04:34+05:30",
+      "phase": "Document models and indexing",
+      "message": "feat(rag-demo): scaffold tokenize",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/index.py",
+          "type": "WRITE-PARTIAL",
+          "blob": "bf64138a00d9ecb177e5fad60647b280e39ec2bd90312fed1112171ba136a7ea",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 9,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 8,
+      "day": 3,
+      "scheduled_at": "2026-10-09T20:45:04+05:30",
+      "phase": "Document models and indexing",
+      "message": "feat(rag-demo): implement chunk document",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/index.py",
+          "type": "MODIFY",
+          "blob": "a310138145d25d14417a9a1a7b281a0115cf1449538d14435707b3e677ce7b20",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 10,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 9,
+      "day": 4,
+      "scheduled_at": "2026-10-10T11:50:02+05:30",
+      "phase": "Document models and indexing",
+      "message": "feat(rag-demo): implement cosine similarity",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/index.py",
+          "type": "MODIFY",
+          "blob": "d6fcc613b0139b78abfa5798bbc55b90e60ddca96933ef94166fede14996eda4",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 11,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 10,
+      "day": 4,
+      "scheduled_at": "2026-10-10T12:35:48+05:30",
+      "phase": "Document models and indexing",
+      "message": "feat(rag-demo): complete rank chunks",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/index.py",
+          "type": "CREATE-FULL",
+          "blob": "9c5d59f06f782de9d03e81c9253bc785bbab026e2ad554919c455a2bd639ac60",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 12,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 11,
+      "day": 4,
+      "scheduled_at": "2026-10-10T13:09:14+05:30",
+      "phase": "Document models and indexing",
+      "message": "feat(cli): implement document models entry point",
+      "body": "",
+      "actions": [
+        {
+          "path": "rag_demo/cli.py",
+          "type": "CREATE-FULL",
+          "blob": "0c457375e27643d10e28b8354b05022115627191cd27b4f4c2e8f714c04ad6c3",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 13,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 12,
+      "day": 6,
+      "scheduled_at": "2026-10-12T20:14:20+05:30",
+      "phase": "Browser query integration",
+      "message": "feat(run): implement rag demo cli launcher",
+      "body": "",
+      "actions": [
+        {
+          "path": "scripts/run.sh",
+          "type": "CREATE-FULL",
+          "blob": "4e31f76022f019cbf13013629f39e2c7ebb9618f84bd8996a88803b9b2ee71d3",
+          "executable": true
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 14,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 13,
+      "day": 7,
+      "scheduled_at": "2026-10-13T18:35:43+05:30",
+      "phase": "Browser query integration",
+      "message": "feat(types): implement result",
+      "body": "",
+      "actions": [
+        {
+          "path": "web/src/types.ts",
+          "type": "CREATE-FULL",
+          "blob": "60c1f464acc3b76ae53d3176037646d1c57a00e20838e59d0654fd54ee9ab992",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 15,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 14,
+      "day": 7,
+      "scheduled_at": "2026-10-13T18:58:12+05:30",
+      "phase": "Browser query integration",
+      "message": "feat(query): implement sort results",
+      "body": "",
+      "actions": [
+        {
+          "path": "web/src/query.ts",
+          "type": "CREATE-FULL",
+          "blob": "5a426de31728c48131dec6461d3da9ead1960203cb8ffa9baa5e8c2b3b7b0910",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 16,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 15,
+      "day": 8,
+      "scheduled_at": "2026-10-14T18:49:24+05:30",
+      "phase": "Browser query integration",
+      "message": "feat(src): implement browser query entry point",
+      "body": "",
+      "actions": [
+        {
+          "path": "web/src/main.ts",
+          "type": "CREATE-FULL",
+          "blob": "a88aed0b16aba850b43499d9e8e737e9c6a52dd07aa271ae1c30410a0ddf0cd9",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 17,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 16,
+      "day": 9,
+      "scheduled_at": "2026-10-15T19:13:19+05:30",
+      "phase": "Tests and documentation",
+      "message": "docs(readme): document demo rag workflow",
+      "body": "",
+      "actions": [
+        {
+          "path": "README.md",
+          "type": "CREATE-FULL",
+          "blob": "709fcf2d5e7e5fd554ae45114ea7df4923fb6640f4deaef1e14b5da89f1528d3",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    },
+    {
+      "id": 18,
+      "project_id": "d77ea8b0ab5242d987425c41f809e814",
+      "sequence": 17,
+      "day": 10,
+      "scheduled_at": "2026-10-16T18:49:21+05:30",
+      "phase": "Tests and documentation",
+      "message": "test(tests): cover search tests behavior",
+      "body": "",
+      "actions": [
+        {
+          "path": "tests/test_index.py",
+          "type": "CREATE-FULL",
+          "blob": "e49f9816f9463c409dd9beae573af82be8c428d3b3656b31c032b4a1e7403597",
+          "executable": false
+        }
+      ],
+      "status": "PENDING",
+      "sha": null,
+      "pushed_at": null,
+      "error": null,
+      "attempts": 0,
+      "retry_after": null,
+      "catchup": 0,
+      "processing_state": ""
+    }
+  ],
+  "execution_logs": [],
+  "blobs_base64": {
+    "0294f31c42244dbb93813390942e586a1ce1315fcee0f55e24eadbeff560fe61": "ZnJvbSBkYXRhY2xhc3NlcyBpbXBvcnQgZGF0YWNsYXNzCgoKQGRhdGFjbGFzcyhmcm96ZW49VHJ1ZSkKY2xhc3MgRG9jdW1lbnQ6CiAgICBuYW1lOiBzdHIKICAgIGJvZHk6IHN0cgoKCkBkYXRhY2xhc3MoZnJvemVuPVRydWUpCmNsYXNzIE1hdGNoOgogICAgZG9jdW1lbnQ6IHN0cgogICAgZXhjZXJwdDogc3RyCiAgICBzY29yZTogZmxvYXQK",
+    "0c457375e27643d10e28b8354b05022115627191cd27b4f4c2e8f714c04ad6c3": "ZnJvbSAuaW5kZXggaW1wb3J0IGZvcm1hdF9tYXRjaGVzLCBzZWFyY2gKZnJvbSAubW9kZWxzIGltcG9ydCBEb2N1bWVudAoKCmRlZiBtYWluKCkgLT4gTm9uZToKICAgIGRvY3VtZW50cyA9IFsKICAgICAgICBEb2N1bWVudCgiZ3VpZGUiLCAiQSBzbWFsbCByZXRyaWV2YWwgaW5kZXggYW5zd2VycyBxdWVzdGlvbnMgZnJvbSBkb2N1bWVudHMuIiksCiAgICAgICAgRG9jdW1lbnQoIm5vdGVzIiwgIlB5dGhvbiBjYW4gdG9rZW5pemUgdGV4dCBhbmQgcmFuayBtYXRjaGluZyBjaHVua3MuIiksCiAgICBdCiAgICBwcmludChmb3JtYXRfbWF0Y2hlcyhzZWFyY2goInB5dGhvbiByZXRyaWV2YWwiLCBkb2N1bWVudHMpKSkKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgbWFpbigpCg==",
+    "10ca0d428d6980e1a714aeee0c2a3093a41913731d2d620ef5543e6d85331db1": "eyJjb21waWxlck9wdGlvbnMiOnsiYmFzZVVybCI6Ii4iLCJwYXRocyI6eyJALyoiOlsic3JjLyoiXX19fQo=",
+    "4e31f76022f019cbf13013629f39e2c7ebb9618f84bd8996a88803b9b2ee71d3": "IyEvYmluL3NoCnNldCAtZXUKcHl0aG9uMyAtbSByYWdfZGVtby5jbGkK",
+    "5a426de31728c48131dec6461d3da9ead1960203cb8ffa9baa5e8c2b3b7b0910": "aW1wb3J0IHR5cGUgeyBSZXN1bHQgfSBmcm9tICIuL3R5cGVzIjsKCmV4cG9ydCBmdW5jdGlvbiBzb3J0UmVzdWx0cyhyZXN1bHRzOiBSZXN1bHRbXSk6IFJlc3VsdFtdIHsKICByZXR1cm4gWy4uLnJlc3VsdHNdLnNvcnQoKGxlZnQsIHJpZ2h0KSA9PiByaWdodC5zY29yZSAtIGxlZnQuc2NvcmUpOwp9Cg==",
+    "60c1f464acc3b76ae53d3176037646d1c57a00e20838e59d0654fd54ee9ab992": "ZXhwb3J0IGludGVyZmFjZSBSZXN1bHQgeyB0aXRsZTogc3RyaW5nOyBzY29yZTogbnVtYmVyIH0K",
+    "65f17bd08fb733beb861c5cd0d00848209a76a0f96b5a5c00530e56eb1495066": "IiIiRGVtbyByZXRyaWV2YWwgcGFja2FnZS4iIiIK",
+    "66d330a36a4a8f135266acadf934f7a00f44278c5a91d5d652994e5b641c81ca": "QVBQX1BPUlQ9MzAwMApJTkRFWF9QQVRIPS4vaW5kZXguanNvbgo=",
+    "709fcf2d5e7e5fd554ae45114ea7df4923fb6640f4deaef1e14b5da89f1528d3": "IyBEZW1vIFJBRwoKU21hbGwgc3RhbmRhcmQtbGlicmFyeSByZXRyaWV2YWwgZXhhbXBsZSBmb3IgR0lUcm9uIHRlc3RpbmcuCg==",
+    "780b07894d16bf730a7f4a55418a60ac89382510c02d1f9e004a6231700e5031": "IyBQeXRob24gc3RhbmRhcmQgbGlicmFyeSBvbmx5Cg==",
+    "9c5d59f06f782de9d03e81c9253bc785bbab026e2ad554919c455a2bd639ac60": "IiIiRGV0ZXJtaW5pc3RpYyB0b3kgcmV0cmlldmFsIGVuZ2luZSB3aXRoIG5vIGV4dGVybmFsIGRlcGVuZGVuY2llcy4iIiIKCmltcG9ydCBtYXRoCmltcG9ydCByZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyCgpmcm9tIC5tb2RlbHMgaW1wb3J0IERvY3VtZW50LCBNYXRjaAoKCmRlZiB0b2tlbml6ZSh0ZXh0OiBzdHIpIC0+IGxpc3Rbc3RyXToKICAgICIiIlR1cm4gdGV4dCBpbnRvIGxvd2VyY2FzZSBzZWFyY2ggdGVybXMuIiIiCiAgICByZXR1cm4gcmUuZmluZGFsbChyIlthLXowLTldKyIsIHRleHQubG93ZXIoKSkKCgpkZWYgc3BsaXRfc2VudGVuY2VzKHRleHQ6IHN0cikgLT4gbGlzdFtzdHJdOgogICAgIiIiS2VlcCBzZW50ZW5jZS1saWtlIHVuaXRzIGZvciByZWFkYWJsZSBleGNlcnB0cy4iIiIKICAgIHJldHVybiBbcGFydC5zdHJpcCgpIGZvciBwYXJ0IGluIHJlLnNwbGl0KHIiKD88PVsuIT9dKVxzKyIsIHRleHQpIGlmIHBhcnQuc3RyaXAoKV0KCgpkZWYgY2h1bmtfZG9jdW1lbnQoZG9jdW1lbnQ6IERvY3VtZW50LCBtYXhpbXVtOiBpbnQgPSAxNjApIC0+IGxpc3Rbc3RyXToKICAgICIiIk1ha2UgYm91bmRlZCBjaHVua3Mgd2l0aG91dCBkaXNjYXJkaW5nIHNvdXJjZSB0ZXh0LiIiIgogICAgY2h1bmtzOiBsaXN0W3N0cl0gPSBbXQogICAgY3VycmVudCA9ICIiCiAgICBmb3Igc2VudGVuY2UgaW4gc3BsaXRfc2VudGVuY2VzKGRvY3VtZW50LmJvZHkpOgogICAgICAgIGlmIGN1cnJlbnQgYW5kIGxlbihjdXJyZW50KSArIGxlbihzZW50ZW5jZSkgKyAxID4gbWF4aW11bToKICAgICAgICAgICAgY2h1bmtzLmFwcGVuZChjdXJyZW50KQogICAgICAgICAgICBjdXJyZW50ID0gIiIKICAgICAgICBjdXJyZW50ID0gZiJ7Y3VycmVudH0ge3NlbnRlbmNlfSIuc3RyaXAoKQogICAgaWYgY3VycmVudDoKICAgICAgICBjaHVua3MuYXBwZW5kKGN1cnJlbnQpCiAgICByZXR1cm4gY2h1bmtzCgoKZGVmIHRlcm1fZnJlcXVlbmN5KHRleHQ6IHN0cikgLT4gQ291bnRlcltzdHJdOgogICAgIiIiQ291bnQgZWFjaCB0ZXJtIGluIG9uZSB0ZXh0IHNwYW4uIiIiCiAgICByZXR1cm4gQ291bnRlcih0b2tlbml6ZSh0ZXh0KSkKCgpkZWYgdmVjdG9yX2xlbmd0aCh3ZWlnaHRzOiBDb3VudGVyW3N0cl0pIC0+IGZsb2F0OgogICAgIiIiQ29tcHV0ZSB0aGUgRXVjbGlkZWFuIG5vcm0gb2YgYSB0ZXJtIHZlY3Rvci4iIiIKICAgIHJldHVybiBtYXRoLnNxcnQoc3VtKHZhbHVlICogdmFsdWUgZm9yIHZhbHVlIGluIHdlaWdodHMudmFsdWVzKCkpKQoKCmRlZiBjb3NpbmVfc2ltaWxhcml0eShsZWZ0OiBDb3VudGVyW3N0cl0sIHJpZ2h0OiBDb3VudGVyW3N0cl0pIC0+IGZsb2F0OgogICAgIiIiU2NvcmUgb3ZlcmxhcCB3aXRob3V0IGFueSBsZWFybmVkIGVtYmVkZGluZ3MuIiIiCiAgICBkZW5vbWluYXRvciA9IHZlY3Rvcl9sZW5ndGgobGVmdCkgKiB2ZWN0b3JfbGVuZ3RoKHJpZ2h0KQogICAgaWYgZGVub21pbmF0b3IgPT0gMDoKICAgICAgICByZXR1cm4gMC4wCiAgICByZXR1cm4gc3VtKHZhbHVlICogcmlnaHQuZ2V0KHRlcm0sIDApIGZvciB0ZXJtLCB2YWx1ZSBpbiBsZWZ0Lml0ZW1zKCkpIC8gZGVub21pbmF0b3IKCgpkZWYgaW5kZXhfZG9jdW1lbnRzKGRvY3VtZW50czogbGlzdFtEb2N1bWVudF0pIC0+IGxpc3RbdHVwbGVbc3RyLCBzdHIsIENvdW50ZXJbc3RyXV1dOgogICAgIiIiUHJlY29tcHV0ZSBjaHVuayB2ZWN0b3JzIGZvciB0aGUgc3VwcGxpZWQgZG9jdW1lbnRzLiIiIgogICAgcmVjb3JkczogbGlzdFt0dXBsZVtzdHIsIHN0ciwgQ291bnRlcltzdHJdXV0gPSBbXQogICAgZm9yIGRvY3VtZW50IGluIGRvY3VtZW50czoKICAgICAgICBmb3IgY2h1bmsgaW4gY2h1bmtfZG9jdW1lbnQoZG9jdW1lbnQpOgogICAgICAgICAgICByZWNvcmRzLmFwcGVuZCgoZG9jdW1lbnQubmFtZSwgY2h1bmssIHRlcm1fZnJlcXVlbmN5KGNodW5rKSkpCiAgICByZXR1cm4gcmVjb3JkcwoKCmRlZiByYW5rX2NodW5rcyhxdWVyeTogc3RyLCBkb2N1bWVudHM6IGxpc3RbRG9jdW1lbnRdKSAtPiBsaXN0W01hdGNoXToKICAgICIiIlJldHVybiBwb3NpdGl2ZS1zY29yaW5nIGNodW5rcyBpbiBkZXRlcm1pbmlzdGljIG9yZGVyLiIiIgogICAgcXVlcnlfdmVjdG9yID0gdGVybV9mcmVxdWVuY3kocXVlcnkpCiAgICBtYXRjaGVzID0gWwogICAgICAgIE1hdGNoKG5hbWUsIGNodW5rLCBjb3NpbmVfc2ltaWxhcml0eShxdWVyeV92ZWN0b3IsIHdlaWdodHMpKQogICAgICAgIGZvciBuYW1lLCBjaHVuaywgd2VpZ2h0cyBpbiBpbmRleF9kb2N1bWVudHMoZG9jdW1lbnRzKQogICAgXQogICAgcmV0dXJuIHNvcnRlZCgKICAgICAgICAobWF0Y2ggZm9yIG1hdGNoIGluIG1hdGNoZXMgaWYgbWF0Y2guc2NvcmUgPiAwKSwKICAgICAgICBrZXk9bGFtYmRhIG1hdGNoOiAoLW1hdGNoLnNjb3JlLCBtYXRjaC5kb2N1bWVudCwgbWF0Y2guZXhjZXJwdCksCiAgICApCgoKZGVmIHNlYXJjaChxdWVyeTogc3RyLCBkb2N1bWVudHM6IGxpc3RbRG9jdW1lbnRdLCBsaW1pdDogaW50ID0gMykgLT4gbGlzdFtNYXRjaF06CiAgICAiIiJHaXZlIGNhbGxlcnMgdGhlIGJlc3QgZmV3IHNuaXBwZXRzLiIiIgogICAgaWYgbGltaXQgPCAxOgogICAgICAgIHJldHVybiBbXQogICAgcmV0dXJuIHJhbmtfY2h1bmtzKHF1ZXJ5LCBkb2N1bWVudHMpWzpsaW1pdF0KCgpkZWYgZm9ybWF0X21hdGNoZXMobWF0Y2hlczogbGlzdFtNYXRjaF0pIC0+IHN0cjoKICAgICIiIkNyZWF0ZSBhIGNvbXBhY3QgaHVtYW4tcmVhZGFibGUgcmVzdWx0LiIiIgogICAgaWYgbm90IG1hdGNoZXM6CiAgICAgICAgcmV0dXJuICJObyBtYXRjaGluZyBkb2N1bWVudHMuIgogICAgcmV0dXJuICJcbiIuam9pbigKICAgICAgICBmInttYXRjaC5kb2N1bWVudH0gKHttYXRjaC5zY29yZTouMmZ9KToge21hdGNoLmV4Y2VycHR9IgogICAgICAgIGZvciBtYXRjaCBpbiBtYXRjaGVzCiAgICApCg==",
+    "a310138145d25d14417a9a1a7b281a0115cf1449538d14435707b3e677ce7b20": "IiIiRGV0ZXJtaW5pc3RpYyB0b3kgcmV0cmlldmFsIGVuZ2luZSB3aXRoIG5vIGV4dGVybmFsIGRlcGVuZGVuY2llcy4iIiIKCmltcG9ydCBtYXRoCmltcG9ydCByZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyCgpmcm9tIC5tb2RlbHMgaW1wb3J0IERvY3VtZW50LCBNYXRjaAoKCmRlZiB0b2tlbml6ZSh0ZXh0OiBzdHIpIC0+IGxpc3Rbc3RyXToKICAgICIiIlR1cm4gdGV4dCBpbnRvIGxvd2VyY2FzZSBzZWFyY2ggdGVybXMuIiIiCiAgICByZXR1cm4gcmUuZmluZGFsbChyIlthLXowLTldKyIsIHRleHQubG93ZXIoKSkKCgpkZWYgc3BsaXRfc2VudGVuY2VzKHRleHQ6IHN0cikgLT4gbGlzdFtzdHJdOgogICAgIiIiS2VlcCBzZW50ZW5jZS1saWtlIHVuaXRzIGZvciByZWFkYWJsZSBleGNlcnB0cy4iIiIKICAgIHJldHVybiBbcGFydC5zdHJpcCgpIGZvciBwYXJ0IGluIHJlLnNwbGl0KHIiKD88PVsuIT9dKVxzKyIsIHRleHQpIGlmIHBhcnQuc3RyaXAoKV0KCgpkZWYgY2h1bmtfZG9jdW1lbnQoZG9jdW1lbnQ6IERvY3VtZW50LCBtYXhpbXVtOiBpbnQgPSAxNjApIC0+IGxpc3Rbc3RyXToKICAgICIiIk1ha2UgYm91bmRlZCBjaHVua3Mgd2l0aG91dCBkaXNjYXJkaW5nIHNvdXJjZSB0ZXh0LiIiIgogICAgY2h1bmtzOiBsaXN0W3N0cl0gPSBbXQogICAgY3VycmVudCA9ICIiCiAgICBmb3Igc2VudGVuY2UgaW4gc3BsaXRfc2VudGVuY2VzKGRvY3VtZW50LmJvZHkpOgogICAgICAgIGlmIGN1cnJlbnQgYW5kIGxlbihjdXJyZW50KSArIGxlbihzZW50ZW5jZSkgKyAxID4gbWF4aW11bToKICAgICAgICAgICAgY2h1bmtzLmFwcGVuZChjdXJyZW50KQogICAgICAgICAgICBjdXJyZW50ID0gIiIKICAgICAgICBjdXJyZW50ID0gZiJ7Y3VycmVudH0ge3NlbnRlbmNlfSIuc3RyaXAoKQogICAgaWYgY3VycmVudDoKICAgICAgICBjaHVua3MuYXBwZW5kKGN1cnJlbnQpCiAgICByZXR1cm4gY2h1bmtzCgoKZGVmIHRlcm1fZnJlcXVlbmN5KHRleHQ6IHN0cikgLT4gQ291bnRlcltzdHJdOgogICAgIiIiQ291bnQgZWFjaCB0ZXJtIGluIG9uZSB0ZXh0IHNwYW4uIiIiCiAgICByZXR1cm4gQ291bnRlcih0b2tlbml6ZSh0ZXh0KSkKCgpkZWYgdmVjdG9yX2xlbmd0aCh3ZWlnaHRzOiBDb3VudGVyW3N0cl0pIC0+IGZsb2F0OgogICAgIiIiQ29tcHV0ZSB0aGUgRXVjbGlkZWFuIG5vcm0gb2YgYSB0ZXJtIHZlY3Rvci4iIiIKICAgIHJldHVybiBtYXRoLnNxcnQoc3VtKHZhbHVlICogdmFsdWUgZm9yIHZhbHVlIGluIHdlaWdodHMudmFsdWVzKCkpKQoKCg==",
+    "a599bb0cc3d4d2e30b3bf18076c28d841cbba04487c0a8b84ef0c3a17f987c6e": "X19weWNhY2hlX18vCm5vZGVfbW9kdWxlcy8KLmVudgo=",
+    "a88aed0b16aba850b43499d9e8e737e9c6a52dd07aa271ae1c30410a0ddf0cd9": "aW1wb3J0IHsKICBzb3J0UmVzdWx0cwp9IGZyb20gIkAvcXVlcnkiOwoKY29uc3QgcmVzdWx0cyA9IHNvcnRSZXN1bHRzKFt7IHRpdGxlOiAiRGVtbyIsIHNjb3JlOiAwLjggfV0pOwpjb25zb2xlLmxvZyhyZXN1bHRzWzBdPy50aXRsZSk7Cg==",
+    "b144da17aba97ebaae76fcee5f01640990c9fe477cd306566e67cad3ef0e542e": "eyJuYW1lIjoiZGVtby1yYWctdWkiLCJwcml2YXRlIjp0cnVlLCJ0eXBlIjoibW9kdWxlIn0K",
+    "bf64138a00d9ecb177e5fad60647b280e39ec2bd90312fed1112171ba136a7ea": "IiIiRGV0ZXJtaW5pc3RpYyB0b3kgcmV0cmlldmFsIGVuZ2luZSB3aXRoIG5vIGV4dGVybmFsIGRlcGVuZGVuY2llcy4iIiIKCmltcG9ydCBtYXRoCmltcG9ydCByZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyCgpmcm9tIC5tb2RlbHMgaW1wb3J0IERvY3VtZW50LCBNYXRjaAoKCmRlZiB0b2tlbml6ZSh0ZXh0OiBzdHIpIC0+IGxpc3Rbc3RyXToKICAgICIiIlR1cm4gdGV4dCBpbnRvIGxvd2VyY2FzZSBzZWFyY2ggdGVybXMuIiIiCiAgICByZXR1cm4gcmUuZmluZGFsbChyIlthLXowLTldKyIsIHRleHQubG93ZXIoKSkKCgpkZWYgc3BsaXRfc2VudGVuY2VzKHRleHQ6IHN0cikgLT4gbGlzdFtzdHJdOgogICAgIiIiS2VlcCBzZW50ZW5jZS1saWtlIHVuaXRzIGZvciByZWFkYWJsZSBleGNlcnB0cy4iIiIKICAgIHJldHVybiBbcGFydC5zdHJpcCgpIGZvciBwYXJ0IGluIHJlLnNwbGl0KHIiKD88PVsuIT9dKVxzKyIsIHRleHQpIGlmIHBhcnQuc3RyaXAoKV0KCgo=",
+    "d6fcc613b0139b78abfa5798bbc55b90e60ddca96933ef94166fede14996eda4": "IiIiRGV0ZXJtaW5pc3RpYyB0b3kgcmV0cmlldmFsIGVuZ2luZSB3aXRoIG5vIGV4dGVybmFsIGRlcGVuZGVuY2llcy4iIiIKCmltcG9ydCBtYXRoCmltcG9ydCByZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyCgpmcm9tIC5tb2RlbHMgaW1wb3J0IERvY3VtZW50LCBNYXRjaAoKCmRlZiB0b2tlbml6ZSh0ZXh0OiBzdHIpIC0+IGxpc3Rbc3RyXToKICAgICIiIlR1cm4gdGV4dCBpbnRvIGxvd2VyY2FzZSBzZWFyY2ggdGVybXMuIiIiCiAgICByZXR1cm4gcmUuZmluZGFsbChyIlthLXowLTldKyIsIHRleHQubG93ZXIoKSkKCgpkZWYgc3BsaXRfc2VudGVuY2VzKHRleHQ6IHN0cikgLT4gbGlzdFtzdHJdOgogICAgIiIiS2VlcCBzZW50ZW5jZS1saWtlIHVuaXRzIGZvciByZWFkYWJsZSBleGNlcnB0cy4iIiIKICAgIHJldHVybiBbcGFydC5zdHJpcCgpIGZvciBwYXJ0IGluIHJlLnNwbGl0KHIiKD88PVsuIT9dKVxzKyIsIHRleHQpIGlmIHBhcnQuc3RyaXAoKV0KCgpkZWYgY2h1bmtfZG9jdW1lbnQoZG9jdW1lbnQ6IERvY3VtZW50LCBtYXhpbXVtOiBpbnQgPSAxNjApIC0+IGxpc3Rbc3RyXToKICAgICIiIk1ha2UgYm91bmRlZCBjaHVua3Mgd2l0aG91dCBkaXNjYXJkaW5nIHNvdXJjZSB0ZXh0LiIiIgogICAgY2h1bmtzOiBsaXN0W3N0cl0gPSBbXQogICAgY3VycmVudCA9ICIiCiAgICBmb3Igc2VudGVuY2UgaW4gc3BsaXRfc2VudGVuY2VzKGRvY3VtZW50LmJvZHkpOgogICAgICAgIGlmIGN1cnJlbnQgYW5kIGxlbihjdXJyZW50KSArIGxlbihzZW50ZW5jZSkgKyAxID4gbWF4aW11bToKICAgICAgICAgICAgY2h1bmtzLmFwcGVuZChjdXJyZW50KQogICAgICAgICAgICBjdXJyZW50ID0gIiIKICAgICAgICBjdXJyZW50ID0gZiJ7Y3VycmVudH0ge3NlbnRlbmNlfSIuc3RyaXAoKQogICAgaWYgY3VycmVudDoKICAgICAgICBjaHVua3MuYXBwZW5kKGN1cnJlbnQpCiAgICByZXR1cm4gY2h1bmtzCgoKZGVmIHRlcm1fZnJlcXVlbmN5KHRleHQ6IHN0cikgLT4gQ291bnRlcltzdHJdOgogICAgIiIiQ291bnQgZWFjaCB0ZXJtIGluIG9uZSB0ZXh0IHNwYW4uIiIiCiAgICByZXR1cm4gQ291bnRlcih0b2tlbml6ZSh0ZXh0KSkKCgpkZWYgdmVjdG9yX2xlbmd0aCh3ZWlnaHRzOiBDb3VudGVyW3N0cl0pIC0+IGZsb2F0OgogICAgIiIiQ29tcHV0ZSB0aGUgRXVjbGlkZWFuIG5vcm0gb2YgYSB0ZXJtIHZlY3Rvci4iIiIKICAgIHJldHVybiBtYXRoLnNxcnQoc3VtKHZhbHVlICogdmFsdWUgZm9yIHZhbHVlIGluIHdlaWdodHMudmFsdWVzKCkpKQoKCmRlZiBjb3NpbmVfc2ltaWxhcml0eShsZWZ0OiBDb3VudGVyW3N0cl0sIHJpZ2h0OiBDb3VudGVyW3N0cl0pIC0+IGZsb2F0OgogICAgIiIiU2NvcmUgb3ZlcmxhcCB3aXRob3V0IGFueSBsZWFybmVkIGVtYmVkZGluZ3MuIiIiCiAgICBkZW5vbWluYXRvciA9IHZlY3Rvcl9sZW5ndGgobGVmdCkgKiB2ZWN0b3JfbGVuZ3RoKHJpZ2h0KQogICAgaWYgZGVub21pbmF0b3IgPT0gMDoKICAgICAgICByZXR1cm4gMC4wCiAgICByZXR1cm4gc3VtKHZhbHVlICogcmlnaHQuZ2V0KHRlcm0sIDApIGZvciB0ZXJtLCB2YWx1ZSBpbiBsZWZ0Lml0ZW1zKCkpIC8gZGVub21pbmF0b3IKCgpkZWYgaW5kZXhfZG9jdW1lbnRzKGRvY3VtZW50czogbGlzdFtEb2N1bWVudF0pIC0+IGxpc3RbdHVwbGVbc3RyLCBzdHIsIENvdW50ZXJbc3RyXV1dOgogICAgIiIiUHJlY29tcHV0ZSBjaHVuayB2ZWN0b3JzIGZvciB0aGUgc3VwcGxpZWQgZG9jdW1lbnRzLiIiIgogICAgcmVjb3JkczogbGlzdFt0dXBsZVtzdHIsIHN0ciwgQ291bnRlcltzdHJdXV0gPSBbXQogICAgZm9yIGRvY3VtZW50IGluIGRvY3VtZW50czoKICAgICAgICBmb3IgY2h1bmsgaW4gY2h1bmtfZG9jdW1lbnQoZG9jdW1lbnQpOgogICAgICAgICAgICByZWNvcmRzLmFwcGVuZCgoZG9jdW1lbnQubmFtZSwgY2h1bmssIHRlcm1fZnJlcXVlbmN5KGNodW5rKSkpCiAgICByZXR1cm4gcmVjb3JkcwoKCg==",
+    "e49f9816f9463c409dd9beae573af82be8c428d3b3656b31c032b4a1e7403597": "aW1wb3J0IHVuaXR0ZXN0Cgpmcm9tIHJhZ19kZW1vLmluZGV4IGltcG9ydCBzZWFyY2gKZnJvbSByYWdfZGVtby5tb2RlbHMgaW1wb3J0IERvY3VtZW50CgoKY2xhc3MgU2VhcmNoVGVzdHModW5pdHRlc3QuVGVzdENhc2UpOgogICAgZGVmIHRlc3RfcmVsZXZhbnRfZG9jdW1lbnRfcmFua3NfZmlyc3Qoc2VsZikgLT4gTm9uZToKICAgICAgICBkb2N1bWVudHMgPSBbCiAgICAgICAgICAgIERvY3VtZW50KCJhIiwgIkRvZ3MgYmFyay4iKSwKICAgICAgICAgICAgRG9jdW1lbnQoImIiLCAiUHl0aG9uIGluZGV4ZXMgZG9jdW1lbnRzLiIpLAogICAgICAgIF0KICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHNlYXJjaCgicHl0aG9uIGRvY3VtZW50cyIsIGRvY3VtZW50cylbMF0uZG9jdW1lbnQsICJiIikK"
+  },
+  "analysis": {
+    "sections": [
+      {
+        "phase_id": "phase-01",
+        "title": "Project setup and configuration",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 8,
+        "architectural_summary": "Create package manifests, environment template, and test runner.",
+        "technical_entities": [
+          "package manifests",
+          "package",
+          "manifests",
+          "environment",
+          "template",
+          "runner"
+        ],
+        "effort_weight": 0.24943980218106215,
+        "body_text": "Create package manifests, environment template, and test runner."
+      },
+      {
+        "phase_id": "phase-02",
+        "title": "Document models and indexing",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 7,
+        "architectural_summary": "Define document types, chunking, and deterministic ranking.",
+        "technical_entities": [
+          "document",
+          "types",
+          "chunking",
+          "deterministic",
+          "ranking"
+        ],
+        "effort_weight": 0.2170870327181621,
+        "body_text": "Define document types, chunking, and deterministic ranking."
+      },
+      {
+        "phase_id": "phase-03",
+        "title": "Browser query integration",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 10,
+        "architectural_summary": "Add TypeScript types, query sorting, and the browser entry point.",
+        "technical_entities": [
+          "TypeScript",
+          "types",
+          "query",
+          "sorting",
+          "browser",
+          "entry",
+          "point"
+        ],
+        "effort_weight": 0.28403336291971354,
+        "body_text": "Add TypeScript types, query sorting, and the browser entry point."
+      },
+      {
+        "phase_id": "phase-04",
+        "title": "Tests and documentation",
+        "hierarchy_level": 1,
+        "page_range": [
+          1,
+          1
+        ],
+        "word_count": 8,
+        "architectural_summary": "Verify retrieval behavior and document the finished example.",
+        "technical_entities": [
+          "verify",
+          "retrieval",
+          "behavior",
+          "document",
+          "finished",
+          "example"
+        ],
+        "effort_weight": 0.24943980218106215,
+        "body_text": "Verify retrieval behavior and document the finished example."
+      }
+    ],
+    "profiles": {
+      ".env.example": {
+        "path": ".env.example",
+        "language": "asset",
+        "size_bytes": 38,
+        "line_count": 2,
+        "is_executable": false,
+        "stratum": 0,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      ".gitignore": {
+        "path": ".gitignore",
+        "language": "asset",
+        "size_bytes": 32,
+        "line_count": 3,
+        "is_executable": false,
+        "stratum": 0,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "README.md": {
+        "path": "README.md",
+        "language": "asset",
+        "size_bytes": 73,
+        "line_count": 3,
+        "is_executable": false,
+        "stratum": 3,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "rag_demo/__init__.py": {
+        "path": "rag_demo/__init__.py",
+        "language": "python",
+        "size_bytes": 30,
+        "line_count": 1,
+        "is_executable": false,
+        "stratum": 0,
+        "module_docstring": "Demo retrieval package.",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [
+          "Demo retrieval package."
+        ],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": true,
+        "analysis_bounded": false
+      },
+      "rag_demo/cli.py": {
+        "path": "rag_demo/cli.py",
+        "language": "python",
+        "size_bytes": 391,
+        "line_count": 14,
+        "is_executable": false,
+        "stratum": 2,
+        "module_docstring": "",
+        "declarations": [
+          {
+            "name": "main",
+            "kind": "function",
+            "start_byte": 73,
+            "end_byte": 351,
+            "start_line": 5,
+            "end_line": 10,
+            "signature": "def main() -> None",
+            "decorators_or_routes": [],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          }
+        ],
+        "internal_dependencies": [
+          "rag_demo/__init__.py",
+          "rag_demo/index.py",
+          "rag_demo/models.py"
+        ],
+        "external_dependencies": [],
+        "string_literals": [
+          "__main__",
+          "A small retrieval index answers questions from documents.",
+          "Python can tokenize text and rank matching chunks.",
+          "python retrieval"
+        ],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": true,
+        "analysis_bounded": false
+      },
+      "rag_demo/index.py": {
+        "path": "rag_demo/index.py",
+        "language": "python",
+        "size_bytes": 2965,
+        "line_count": 88,
+        "is_executable": false,
+        "stratum": 2,
+        "module_docstring": "Deterministic toy retrieval engine with no external dependencies.",
+        "declarations": [
+          {
+            "name": "tokenize",
+            "kind": "function",
+            "start_byte": 166,
+            "end_byte": 303,
+            "start_line": 10,
+            "end_line": 12,
+            "signature": "def tokenize(text: str) -> list[str]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Turn text into lowercase search terms.",
+            "referenced_symbols": []
+          },
+          {
+            "name": "split_sentences",
+            "kind": "function",
+            "start_byte": 305,
+            "end_byte": 495,
+            "start_line": 15,
+            "end_line": 17,
+            "signature": "def split_sentences(text: str) -> list[str]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Keep sentence-like units for readable excerpts.",
+            "referenced_symbols": []
+          },
+          {
+            "name": "chunk_document",
+            "kind": "function",
+            "start_byte": 497,
+            "end_byte": 970,
+            "start_line": 20,
+            "end_line": 31,
+            "signature": "def chunk_document(document: Document, maximum: int=160) -> list[str]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Make bounded chunks without discarding source text.",
+            "referenced_symbols": [
+              "split_sentences"
+            ]
+          },
+          {
+            "name": "term_frequency",
+            "kind": "function",
+            "start_byte": 972,
+            "end_byte": 1098,
+            "start_line": 34,
+            "end_line": 36,
+            "signature": "def term_frequency(text: str) -> Counter[str]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Count each term in one text span.",
+            "referenced_symbols": [
+              "tokenize"
+            ]
+          },
+          {
+            "name": "vector_length",
+            "kind": "function",
+            "start_byte": 1100,
+            "end_byte": 1277,
+            "start_line": 39,
+            "end_line": 41,
+            "signature": "def vector_length(weights: Counter[str]) -> float",
+            "decorators_or_routes": [],
+            "docstring_summary": "Compute the Euclidean norm of a term vector.",
+            "referenced_symbols": []
+          },
+          {
+            "name": "cosine_similarity",
+            "kind": "function",
+            "start_byte": 1279,
+            "end_byte": 1602,
+            "start_line": 44,
+            "end_line": 49,
+            "signature": "def cosine_similarity(left: Counter[str], right: Counter[str]) -> float",
+            "decorators_or_routes": [],
+            "docstring_summary": "Score overlap without any learned embeddings.",
+            "referenced_symbols": [
+              "vector_length"
+            ]
+          },
+          {
+            "name": "index_documents",
+            "kind": "function",
+            "start_byte": 1604,
+            "end_byte": 1979,
+            "start_line": 52,
+            "end_line": 58,
+            "signature": "def index_documents(documents: list[Document]) -> list[tuple[str, str, Counter[str]]]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Precompute chunk vectors for the supplied documents.",
+            "referenced_symbols": [
+              "chunk_document",
+              "term_frequency"
+            ]
+          },
+          {
+            "name": "rank_chunks",
+            "kind": "function",
+            "start_byte": 1981,
+            "end_byte": 2467,
+            "start_line": 61,
+            "end_line": 71,
+            "signature": "def rank_chunks(query: str, documents: list[Document]) -> list[Match]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Return positive-scoring chunks in deterministic order.",
+            "referenced_symbols": [
+              "cosine_similarity",
+              "index_documents",
+              "term_frequency"
+            ]
+          },
+          {
+            "name": "search",
+            "kind": "function",
+            "start_byte": 2469,
+            "end_byte": 2682,
+            "start_line": 74,
+            "end_line": 78,
+            "signature": "def search(query: str, documents: list[Document], limit: int=3) -> list[Match]",
+            "decorators_or_routes": [],
+            "docstring_summary": "Give callers the best few snippets.",
+            "referenced_symbols": [
+              "rank_chunks"
+            ]
+          },
+          {
+            "name": "format_matches",
+            "kind": "function",
+            "start_byte": 2684,
+            "end_byte": 2965,
+            "start_line": 81,
+            "end_line": 88,
+            "signature": "def format_matches(matches: list[Match]) -> str",
+            "decorators_or_routes": [],
+            "docstring_summary": "Create a compact human-readable result.",
+            "referenced_symbols": []
+          }
+        ],
+        "internal_dependencies": [
+          "rag_demo/__init__.py",
+          "rag_demo/models.py"
+        ],
+        "external_dependencies": [
+          "collections",
+          "math",
+          "re"
+        ],
+        "string_literals": [
+          "Deterministic toy retrieval engine with no external dependencies.",
+          "Turn text into lowercase search terms.",
+          "Keep sentence-like units for readable excerpts.",
+          "Make bounded chunks without discarding source text.",
+          "Count each term in one text span.",
+          "Compute the Euclidean norm of a term vector.",
+          "Score overlap without any learned embeddings.",
+          "Precompute chunk vectors for the supplied documents.",
+          "Return positive-scoring chunks in deterministic order.",
+          "Give callers the best few snippets.",
+          "Create a compact human-readable result.",
+          "No matching documents.",
+          " (",
+          "): ",
+          " "
+        ],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": true,
+        "analysis_bounded": false
+      },
+      "rag_demo/models.py": {
+        "path": "rag_demo/models.py",
+        "language": "python",
+        "size_bytes": 195,
+        "line_count": 14,
+        "is_executable": false,
+        "stratum": 1,
+        "module_docstring": "",
+        "declarations": [
+          {
+            "name": "Document",
+            "kind": "class",
+            "start_byte": 60,
+            "end_byte": 104,
+            "start_line": 5,
+            "end_line": 7,
+            "signature": "class Document()",
+            "decorators_or_routes": [
+              "dataclass(frozen=True)"
+            ],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          },
+          {
+            "name": "Match",
+            "kind": "class",
+            "start_byte": 130,
+            "end_byte": 195,
+            "start_line": 11,
+            "end_line": 14,
+            "signature": "class Match()",
+            "decorators_or_routes": [
+              "dataclass(frozen=True)"
+            ],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          }
+        ],
+        "internal_dependencies": [],
+        "external_dependencies": [
+          "dataclasses"
+        ],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": true,
+        "analysis_bounded": false
+      },
+      "requirements.txt": {
+        "path": "requirements.txt",
+        "language": "asset",
+        "size_bytes": 31,
+        "line_count": 1,
+        "is_executable": false,
+        "stratum": 0,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "scripts/run.sh": {
+        "path": "scripts/run.sh",
+        "language": "asset",
+        "size_bytes": 42,
+        "line_count": 3,
+        "is_executable": true,
+        "stratum": 2,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "tests/test_index.py": {
+        "path": "tests/test_index.py",
+        "language": "python",
+        "size_bytes": 396,
+        "line_count": 13,
+        "is_executable": false,
+        "stratum": 3,
+        "module_docstring": "",
+        "declarations": [
+          {
+            "name": "SearchTests",
+            "kind": "class",
+            "start_byte": 90,
+            "end_byte": 396,
+            "start_line": 7,
+            "end_line": 13,
+            "signature": "class SearchTests(unittest.TestCase)",
+            "decorators_or_routes": [],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          },
+          {
+            "name": "SearchTests.test_relevant_document_ranks_first",
+            "kind": "test",
+            "start_byte": 128,
+            "end_byte": 396,
+            "start_line": 8,
+            "end_line": 13,
+            "signature": "def test_relevant_document_ranks_first(self) -> None",
+            "decorators_or_routes": [],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          }
+        ],
+        "internal_dependencies": [
+          "rag_demo/__init__.py",
+          "rag_demo/index.py",
+          "rag_demo/models.py"
+        ],
+        "external_dependencies": [
+          "unittest"
+        ],
+        "string_literals": [
+          "Dogs bark.",
+          "Python indexes documents.",
+          "python documents"
+        ],
+        "route_paths": [],
+        "paired_source_or_test": [
+          "rag_demo/__init__.py",
+          "rag_demo/index.py",
+          "rag_demo/models.py"
+        ],
+        "parser_verified": true,
+        "analysis_bounded": false
+      },
+      "web/package.json": {
+        "path": "web/package.json",
+        "language": "config",
+        "size_bytes": 54,
+        "line_count": 1,
+        "is_executable": false,
+        "stratum": 0,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "web/src/main.ts": {
+        "path": "web/src/main.ts",
+        "language": "typescript",
+        "size_bytes": 136,
+        "line_count": 6,
+        "is_executable": false,
+        "stratum": 2,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [
+          "web/src/query.ts"
+        ],
+        "external_dependencies": [
+          "@"
+        ],
+        "string_literals": [
+          "@/query"
+        ],
+        "route_paths": [
+          "/query"
+        ],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "web/src/query.ts": {
+        "path": "web/src/query.ts",
+        "language": "typescript",
+        "size_bytes": 172,
+        "line_count": 5,
+        "is_executable": false,
+        "stratum": 2,
+        "module_docstring": "",
+        "declarations": [
+          {
+            "name": "sortResults",
+            "kind": "function",
+            "start_byte": 39,
+            "end_byte": 67,
+            "start_line": 2,
+            "end_line": 3,
+            "signature": "export function sortResults",
+            "decorators_or_routes": [],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          }
+        ],
+        "internal_dependencies": [
+          "web/src/types.ts"
+        ],
+        "external_dependencies": [],
+        "string_literals": [
+          "./types"
+        ],
+        "route_paths": [
+          "/types"
+        ],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "web/src/types.ts": {
+        "path": "web/src/types.ts",
+        "language": "typescript",
+        "size_bytes": 57,
+        "line_count": 1,
+        "is_executable": false,
+        "stratum": 2,
+        "module_docstring": "",
+        "declarations": [
+          {
+            "name": "Result",
+            "kind": "class",
+            "start_byte": 0,
+            "end_byte": 23,
+            "start_line": 1,
+            "end_line": 1,
+            "signature": "export interface Result",
+            "decorators_or_routes": [],
+            "docstring_summary": "",
+            "referenced_symbols": []
+          }
+        ],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      },
+      "web/tsconfig.json": {
+        "path": "web/tsconfig.json",
+        "language": "config",
+        "size_bytes": 62,
+        "line_count": 1,
+        "is_executable": false,
+        "stratum": 0,
+        "module_docstring": "",
+        "declarations": [],
+        "internal_dependencies": [],
+        "external_dependencies": [],
+        "string_literals": [
+          "src/*"
+        ],
+        "route_paths": [],
+        "paired_source_or_test": [],
+        "parser_verified": false,
+        "analysis_bounded": false
+      }
+    },
+    "alignment": {
+      ".env.example": "phase-01",
+      ".gitignore": "phase-01",
+      "rag_demo/__init__.py": "phase-01",
+      "requirements.txt": "phase-01",
+      "web/package.json": "phase-01",
+      "web/tsconfig.json": "phase-01",
+      "rag_demo/models.py": "phase-02",
+      "rag_demo/index.py": "phase-02",
+      "rag_demo/cli.py": "phase-02",
+      "scripts/run.sh": "phase-03",
+      "web/src/types.ts": "phase-03",
+      "web/src/query.ts": "phase-03",
+      "web/src/main.ts": "phase-03",
+      "README.md": "phase-04",
+      "tests/test_index.py": "phase-04"
+    }
+  }
+}
