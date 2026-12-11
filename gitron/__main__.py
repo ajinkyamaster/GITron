@@ -62,11 +62,24 @@ def activate_project(project_id: str) -> dict:
     remote_state = verify_remote(project_id)
     if not remote_state["matches"]:
         next_row = next((row for row in rows if row["status"] != "PUSHED"), None)
-        return {"project_id": project_id, "status": current["status"], "pushed_now": 0,
-                "next_scheduled_at": next_row["scheduled_at"] if next_row else None,
-                "error": remote_conflict_message(current["branch"],
-                                                 remote_state["expected_remote_sha"],
-                                                 remote_state["remote_sha"])}
+        if remote_state["expected_remote_sha"] is not None and not (
+                next_row and next_row["status"] == "COMMITTED" and
+                next_row["sha"] == remote_state["remote_sha"]):
+            try:
+                adopt_remote_fast_forward(project_id)
+                remote_state = verify_remote(project_id)
+            except GITronError as exc:
+                return {"project_id": project_id, "status": current["status"], "pushed_now": 0,
+                        "next_scheduled_at": next_row["scheduled_at"] if next_row else None,
+                        "error": str(exc)}
+        if not (remote_state["matches"] or
+                (next_row and next_row["status"] == "COMMITTED" and
+                 next_row["sha"] == remote_state["remote_sha"])):
+            return {"project_id": project_id, "status": current["status"], "pushed_now": 0,
+                    "next_scheduled_at": next_row["scheduled_at"] if next_row else None,
+                    "error": remote_conflict_message(current["branch"],
+                                                     remote_state["expected_remote_sha"],
+                                                     remote_state["remote_sha"])}
     install_timer()
     with connect() as db:
         set_project_state(db, project_id, "ACTIVE")

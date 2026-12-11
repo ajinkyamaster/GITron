@@ -465,7 +465,7 @@ class GITronTests(unittest.TestCase):
             with self.assertRaisesRegex(GITronError, "dependency"):
                 move_commit_day(db, pid, helper["id"], 5)
 
-    def test_remote_divergence_pauses(self) -> None:
+    def test_external_fast_forward_continues_automatically(self) -> None:
         remote = pathlib.Path(self.temp.name) / "remote.git"
         subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
         pid = create_project("Sample", archive({"one.txt": b"1", "two.txt": b"2"}), workflow(),
@@ -479,9 +479,11 @@ class GITronTests(unittest.TestCase):
         subprocess.run(["git", "-C", str(other), "add", "outside.txt"], check=True, capture_output=True)
         subprocess.run(["git", "-C", str(other), "commit", "-m", "external"], check=True, capture_output=True)
         subprocess.run(["git", "-C", str(other), "push"], check=True, capture_output=True)
-        self.assertEqual(run_due(pid, force_next=True), [])
+        self.assertEqual(len(run_due(pid, force_next=True)), 1)
         with connect() as db:
-            self.assertEqual(project(db, pid)["status"], "PAUSED")
+            self.assertEqual(project(db, pid)["status"], "COMPLETED")
+        self.assertEqual(subprocess.check_output(["git", "--git-dir", str(remote),
+                                                 "show", "main:outside.txt"]), b"external")
 
     def test_unrecorded_local_commit_recovers_without_trailer(self) -> None:
         remote = pathlib.Path(self.temp.name) / "remote.git"

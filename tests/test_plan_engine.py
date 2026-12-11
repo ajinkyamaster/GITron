@@ -101,7 +101,7 @@ class SuppliedPlanTests(unittest.TestCase):
         final = subprocess.check_output(['git', '--git-dir', str(remote), 'show', 'main:README.md'])
         self.assertEqual(final, b'# Final documentation\n')
 
-    def test_adoption_rejects_changes_to_already_pushed_files(self):
+    def test_external_fast_forward_keeps_manual_edits_and_remaining_plan(self):
         self.write('first.py', b'print("first")\n')
         self.write('README.md', b'# Final documentation\n')
         plan = self.plan([
@@ -124,9 +124,162 @@ class SuppliedPlanTests(unittest.TestCase):
         subprocess.run(['git', '-C', str(outside), 'commit', '-m', 'fix: change first module'],
                        check=True, capture_output=True)
         subprocess.run(['git', '-C', str(outside), 'push'], check=True, capture_output=True)
-        with self.assertRaisesRegex(c.GITronError, 'changes an existing or unplanned file'):
-            adopt_remote_fast_forward(pid)
-        self.assertFalse(verify_remote(pid)['matches'])
+        self.assertEqual(len(run_due(pid, force_next=True)), 1)
+        self.assertTrue(verify_remote(pid)['matches'])
+        self.assertEqual(subprocess.check_output(['git', '--git-dir', str(remote),
+                                                 'show', 'main:first.py']), b'print("changed outside")\n')
+        self.assertEqual(subprocess.check_output(['git', '--git-dir', str(remote),
+                                                 'show', 'main:README.md']), b'# Final documentation\n')
+        self.assertEqual(len(self.rows(pid)), 2)
+
+    def test_activation_reconciles_commit_published_before_timeout(self):
+        from gitron.__main__ import activate_project
+        from gitron.worker import _materialize, _repo_for, git
+        self.write('first.py', b'print("first")\n')
+        self.write('second.py', b'print("second")\n')
+        plan = self.plan([
+            {'message': 'feat(core): add first module', 'files': ['first.py']},
+            {'message': 'feat(core): add second module', 'files': ['second.py']},
+        ])
+        remote = self.root / 'remote.git'
+        subprocess.run(['git', 'init', '--bare', str(remote)], check=True, capture_output=True)
+        pid = c.verify_and_compile_plan(self.source, plan, remote=str(remote))
+        with c.connect() as db:
+            c.set_project_state(db, pid, 'ACTIVE')
+        self.assertEqual(len(run_due(pid, force_next=True)), 1)
+        with c.connect() as db:
+            item, second = c.project(db, pid), c.commits(db, pid)[1]
+        repo = _repo_for(item)
+        _materialize(repo, pid, second['actions'])
+        git('-c', 'commit.gpgsign=false', 'commit', '-m', second['message'], cwd=repo,
+            extra_env={'GIT_AUTHOR_DATE': second['scheduled_at'],
+                       'GIT_COMMITTER_DATE': second['scheduled_at']})
+        sha = git('rev-parse', 'HEAD', cwd=repo)
+        git('push', 'origin', 'HEAD:refs/heads/main', cwd=repo)
+        with c.connect() as db:
+            db.execute("UPDATE commits SET status='COMMITTED',sha=?,error='Git command timed out' WHERE id=?",
+                       (sha, second['id']))
+            c.set_project_state(db, pid, 'PAUSED')
+        with patch('gitron.__main__.install_timer'):
+            result = activate_project(pid)
+        self.assertEqual(result['status'], 'COMPLETED')
+        self.assertIsNone(result['error'])
+        self.assertEqual(result['pushed_now'], 1)
+        self.assertEqual(self.rows(pid)[1]['sha'], sha)
+        self.assertTrue(verify_remote(pid)['matches'])
+
+    def test_paused_plan_resumes_after_manual_fast_forward(self):
+        from gitron.__main__ import activate_project
+        self.write('first.py', b'print("first")\n')
+        self.write('second.py', b'print("second")\n')
+        plan = self.plan([
+            {'message': 'feat(core): add first module', 'files': ['first.py']},
+            {'message': 'feat(core): add second module', 'files': ['second.py']},
+        ])
+        plan['schedule']['start_date'] = '2099-01-01'
+        remote = self.root / 'remote.git'
+        subprocess.run(['git', 'init', '--bare', str(remote)], check=True, capture_output=True)
+        pid = c.verify_and_compile_plan(self.source, plan, remote=str(remote))
+        with c.connect() as db:
+            c.set_project_state(db, pid, 'ACTIVE')
+        run_due(pid, force_next=True)
+        outside = self.root / 'outside'
+        subprocess.run(['git', 'clone', '--branch', 'main', str(remote), str(outside)],
+                       check=True, capture_output=True)
+        (outside / 'manual.txt').write_text('manual\n')
+        subprocess.run(['git', '-C', str(outside), 'add', 'manual.txt'], check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(outside), 'commit', '-m', 'docs: add manual notes'],
+                       check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(outside), 'push'], check=True, capture_output=True)
+        with c.connect() as db:
+            c.set_project_state(db, pid, 'PAUSED')
+        with patch('gitron.__main__.install_timer'):
+            result = activate_project(pid)
+        self.assertEqual(result['status'], 'ACTIVE')
+        self.assertIsNone(result['error'])
+        self.assertTrue(verify_remote(pid)['matches'])
+        self.assertEqual(len(run_due(pid, force_next=True)), 1)
+        self.assertEqual(subprocess.check_output(['git', '--git-dir', str(remote),
+                                                 'show', 'main:manual.txt']), b'manual\n')
+
+    def test_unpublished_local_commit_replays_after_manual_push(self):
+        from gitron.worker import _materialize, _repo_for, git
+        self.write('first.py', b'print("first")\n')
+        self.write('second.py', b'print("second")\n')
+        plan = self.plan([
+            {'message': 'feat(core): add first module', 'files': ['first.py']},
+            {'message': 'feat(core): add second module', 'files': ['second.py']},
+        ])
+        plan['schedule']['start_date'] = '2099-01-01'
+        remote = self.root / 'remote.git'
+        subprocess.run(['git', 'init', '--bare', str(remote)], check=True, capture_output=True)
+        pid = c.verify_and_compile_plan(self.source, plan, remote=str(remote))
+        with c.connect() as db:
+            c.set_project_state(db, pid, 'ACTIVE')
+        run_due(pid, force_next=True)
+        with c.connect() as db:
+            item, second = c.project(db, pid), c.commits(db, pid)[1]
+        repo = _repo_for(item)
+        _materialize(repo, pid, second['actions'])
+        git('-c', 'commit.gpgsign=false', 'commit', '-m', second['message'], cwd=repo)
+        old_sha = git('rev-parse', 'HEAD', cwd=repo)
+        with c.connect() as db:
+            db.execute("UPDATE commits SET status='COMMITTED',sha=? WHERE id=?", (old_sha, second['id']))
+        outside = self.root / 'outside'
+        subprocess.run(['git', 'clone', '--branch', 'main', str(remote), str(outside)],
+                       check=True, capture_output=True)
+        (outside / 'manual.txt').write_text('manual\n')
+        subprocess.run(['git', '-C', str(outside), 'add', 'manual.txt'], check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(outside), 'commit', '-m', 'docs: add manual notes'],
+                       check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(outside), 'push'], check=True, capture_output=True)
+        self.assertEqual(len(run_due(pid, force_next=True)), 1)
+        new_sha = self.rows(pid)[1]['sha']
+        self.assertNotEqual(new_sha, old_sha)
+        self.assertEqual(subprocess.check_output(['git', '--git-dir', str(remote),
+                                                 'show', 'main:manual.txt']), b'manual\n')
+        self.assertEqual(subprocess.check_output(['git', '--git-dir', str(remote),
+                                                 'show', 'main:second.py']), b'print("second")\n')
+
+    def test_manual_push_after_timed_out_commit_does_not_duplicate_plan_step(self):
+        from gitron.__main__ import activate_project
+        from gitron.worker import _materialize, _repo_for, git
+        self.write('first.py', b'print("first")\n')
+        self.write('second.py', b'print("second")\n')
+        plan = self.plan([
+            {'message': 'feat(core): add first module', 'files': ['first.py']},
+            {'message': 'feat(core): add second module', 'files': ['second.py']},
+        ])
+        remote = self.root / 'remote.git'
+        subprocess.run(['git', 'init', '--bare', str(remote)], check=True, capture_output=True)
+        pid = c.verify_and_compile_plan(self.source, plan, remote=str(remote))
+        with c.connect() as db:
+            c.set_project_state(db, pid, 'ACTIVE')
+        run_due(pid, force_next=True)
+        with c.connect() as db:
+            item, second = c.project(db, pid), c.commits(db, pid)[1]
+        repo = _repo_for(item)
+        _materialize(repo, pid, second['actions'])
+        git('-c', 'commit.gpgsign=false', 'commit', '-m', second['message'], cwd=repo)
+        planned_sha = git('rev-parse', 'HEAD', cwd=repo)
+        git('push', 'origin', 'HEAD:refs/heads/main', cwd=repo)
+        with c.connect() as db:
+            db.execute("UPDATE commits SET status='COMMITTED',sha=? WHERE id=?", (planned_sha, second['id']))
+            c.set_project_state(db, pid, 'PAUSED')
+        outside = self.root / 'outside'
+        subprocess.run(['git', 'clone', '--branch', 'main', str(remote), str(outside)],
+                       check=True, capture_output=True)
+        (outside / 'manual.txt').write_text('manual\n')
+        subprocess.run(['git', '-C', str(outside), 'add', 'manual.txt'], check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(outside), 'commit', '-m', 'docs: add manual notes'],
+                       check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(outside), 'push'], check=True, capture_output=True)
+        with patch('gitron.__main__.install_timer'):
+            result = activate_project(pid)
+        self.assertEqual(result['status'], 'COMPLETED')
+        self.assertEqual(self.rows(pid)[1]['sha'], planned_sha)
+        self.assertEqual(subprocess.check_output(['git', '--git-dir', str(remote),
+                                                 'rev-list', '--count', 'main']).strip(), b'3')
 
     def test_gitignore_and_preserved_templates(self):
         for name in ('.env.example', '.env.sample', 'Dockerfile', 'keep.txt', 'ignored.txt', '.env', 'sub/drop.txt', 'sub/keep.txt'):

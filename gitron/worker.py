@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import datetime as dt
 import fcntl
-import json
 import os
 import pathlib
 import socket
@@ -87,8 +86,64 @@ def _recorded_remote_head(db, project_id: str, pushed_row: dict) -> str:
     return adoption[0] if adoption else pushed_row["sha"]
 
 
+def _adopt_remote_head(db, item: dict, rows: list[dict], repo: pathlib.Path,
+                       remote: str | None, auth_env: dict[str, str]) -> dict:
+    """Incorporate a remote fast-forward without discarding remaining plan steps."""
+    pushed = [row for row in rows if row["status"] == "PUSHED"]
+    if not pushed or not any(row["status"] != "PUSHED" for row in rows):
+        raise GITronError("Remote adoption requires a pushed commit and remaining planned commits")
+    previous = _recorded_remote_head(db, item["id"], pushed[-1])
+    if not remote or remote == previous:
+        raise GITronError("There is no newer remote commit to adopt")
+    if git("status", "--porcelain", cwd=repo):
+        raise GITronError("GITron's local repository has uncommitted changes")
+    local = _local_head(repo)
+    pending = next(row for row in rows if row["status"] != "PUSHED")
+    interrupted = (pending["status"] == "COMMITTED" and local == pending["sha"] and
+                   git("log", "-1", "--format=%P", cwd=repo) == previous)
+    if local not in {previous, remote} and not interrupted:
+        raise GITronError("GITron's local head differs from its recorded remote head")
+    git("fetch", "origin", f"refs/heads/{item['branch']}", cwd=repo, extra_env=auth_env)
+    fetched = git("rev-parse", "FETCH_HEAD", cwd=repo)
+    if fetched != remote or git("merge-base", previous, fetched, cwd=repo) != previous:
+        raise GITronError("Remote history is not a stable fast-forward of GITron's last recorded head")
+    # A remote symlink could redirect a later frozen-file write outside this repo.
+    tree = git("ls-tree", "-r", "--full-tree", "FETCH_HEAD", cwd=repo)
+    if any(line.startswith(("120000 ", "160000 ")) for line in tree.splitlines()):
+        raise GITronError("Remote history contains a symlink or submodule; cannot replay safely")
+    changed = git("diff", "--name-status", "--no-renames", previous, fetched, cwd=repo)
+    added = [line.split("\t", 1)[1] for line in changed.splitlines() if line.startswith("A\t")]
+    published_pending = (interrupted and
+                         git("merge-base", pending["sha"], fetched, cwd=repo) == pending["sha"])
+    if published_pending:
+        if local != fetched:
+            git("merge", "--ff-only", "FETCH_HEAD", cwd=repo)
+        db.execute("UPDATE commits SET status='PUSHED', processing_state='', pushed_at=?, error=NULL, attempts=0, retry_after=NULL WHERE id=?",
+                   (now_iso(), pending["id"]))
+        pending.update(status="PUSHED", error=None, attempts=0, retry_after=None)
+        db.execute("""INSERT INTO execution_logs(project_id,commit_id,attempted_at,outcome,sha)
+                      VALUES (?,?,?,?,?)""", (item["id"], pending["id"], now_iso(), "PUSHED", pending["sha"]))
+    elif interrupted:
+        # The unpublished local commit used the old parent. Replay its frozen
+        # actions on the new remote parent while retaining its planned date.
+        git("reset", "--hard", "FETCH_HEAD", cwd=repo)
+        db.execute("UPDATE commits SET status='PENDING', sha=NULL, error=NULL, retry_after=NULL WHERE id=?",
+                   (pending["id"],))
+        pending.update(status="PENDING", sha=None, error=None, retry_after=None)
+    elif local == previous:
+        git("merge", "--ff-only", "FETCH_HEAD", cwd=repo)
+    db.execute("""INSERT INTO execution_logs(project_id,commit_id,attempted_at,outcome,sha,detail)
+                  VALUES (?,?,?,?,?,?)""",
+               (item["id"], pending["id"] if published_pending else pushed[-1]["id"],
+                now_iso(), "ADOPTED_REMOTE", fetched,
+                "Accepted external fast-forward: " + changed[:400]))
+    db.commit()
+    return {"project_id": item["id"], "previous_sha": previous,
+            "remote_sha": fetched, "added_files": added}
+
+
 def adopt_remote_fast_forward(project_id: str) -> dict:
-    """Accept a descendant remote head only when it adds frozen-plan files."""
+    """Accept a descendant remote head and retain all remaining planned steps."""
     from .auth import environment
     with (data_root() / "worker.lock").open("w") as lock:
         try:
@@ -98,44 +153,11 @@ def adopt_remote_fast_forward(project_id: str) -> dict:
         with connect() as db:
             item = project(db, project_id)
             rows = commits(db, project_id)
-            pushed = [row for row in rows if row["status"] == "PUSHED"]
-            if not pushed or not any(row["status"] != "PUSHED" for row in rows):
-                raise GITronError("Remote adoption requires a pushed commit and remaining planned commits")
-            previous = _recorded_remote_head(db, project_id, pushed[-1])
             repo = _repo_for(item)
-            if git("status", "--porcelain", cwd=repo):
-                raise GITronError("GITron's local repository has uncommitted changes")
-            local = _local_head(repo)
             auth_env = environment(project_id, item["remote"])
             wait_for_network(item["remote"])
             remote = _remote_head(repo, item["branch"], auth_env)
-            if not remote or remote == previous:
-                raise GITronError("There is no newer remote commit to adopt")
-            if local not in {previous, remote}:
-                raise GITronError("GITron's local head differs from its recorded remote head")
-            git("fetch", "origin", f"refs/heads/{item['branch']}", cwd=repo, extra_env=auth_env)
-            fetched = git("rev-parse", "FETCH_HEAD", cwd=repo)
-            if fetched != remote or git("merge-base", previous, fetched, cwd=repo) != previous:
-                raise GITronError("Remote history is not a stable fast-forward of GITron's last recorded head")
-            final_manifest = json.loads((data_root() / "projects" / project_id / "source_manifest.json").read_text())["files"]
-            changed = git("diff", "--name-status", "--no-renames", previous, fetched, cwd=repo)
-            added = []
-            for line in changed.splitlines():
-                status, _, path = line.partition("\t")
-                if status != "A" or path not in final_manifest:
-                    raise GITronError("Remote merge changes an existing or unplanned file: " + path)
-                added.append(path)
-            if not added:
-                raise GITronError("Remote merge adds no files from the frozen project")
-            if local == previous:
-                git("merge", "--ff-only", "FETCH_HEAD", cwd=repo)
-            db.execute("""INSERT INTO execution_logs(project_id,commit_id,attempted_at,outcome,sha,detail)
-                          VALUES (?,?,?,?,?,?)""",
-                       (project_id, pushed[-1]["id"], now_iso(), "ADOPTED_REMOTE", fetched,
-                        "Accepted external fast-forward adding: " + ", ".join(added)))
-            db.commit()
-            return {"project_id": project_id, "previous_sha": previous,
-                    "remote_sha": fetched, "added_files": added}
+            return _adopt_remote_head(db, item, rows, repo, remote, auth_env)
 
 
 def remote_conflict_message(branch: str, expected: str | None, actual: str | None) -> str:
@@ -238,9 +260,15 @@ def _sync_one(db, item: dict, rows: list[dict], row: dict, repo: pathlib.Path, c
         db.commit()
         return row["sha"]
     if remote != expected:
-        db.execute("UPDATE projects SET status='PAUSED' WHERE id=?", (item["id"],))
-        db.commit()
-        raise GITronError(remote_conflict_message(branch, expected, remote))
+        try:
+            _adopt_remote_head(db, item, rows, repo, remote, auth_env)
+            expected = remote
+        except GITronError:
+            db.execute("UPDATE projects SET status='PAUSED' WHERE id=?", (item["id"],))
+            db.commit()
+            raise
+    if row["status"] == "PUSHED":
+        return row["sha"]
     local = _local_head(repo)
     if row["status"] == "COMMITTED":
         if local != row["sha"]:
@@ -263,9 +291,9 @@ def _sync_one(db, item: dict, rows: list[dict], row: dict, repo: pathlib.Path, c
                     git("rm", "-r", "--cached", "--ignore-unmatch", ".", cwd=repo)
                 git("clean", "-fd", cwd=repo)
             _materialize(repo, item["id"], row["actions"])
-            if not git("diff", "--cached", "--name-only", cwd=repo):
-                raise GITronError("Planned commit contains no file changes")
             commit_args = ["-c", "commit.gpgsign=false", "commit", "-m", row["message"]]
+            if not git("diff", "--cached", "--name-only", cwd=repo):
+                commit_args.append("--allow-empty")
             if row.get("body"):
                 commit_args.extend(("-m", row["body"]))
             git(*commit_args, cwd=repo,
